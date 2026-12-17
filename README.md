@@ -60,7 +60,7 @@
 ## 运行
 
 ```bash
-pip install -e .        # 依赖 mujoco >= 3.16（3.16 与 3.17 均通过全部测试）
+pip install -e .        # 需要 Python >= 3.10（见 pyproject.toml）；依赖 mujoco >= 3.16（3.16 与 3.17 均通过全部测试）
 
 # 被动构型行走演示
 python scripts/view_walk_exo.py
@@ -87,9 +87,15 @@ python scripts/frozen_ab_walk_exo.py --policy finetuned_cal070_a12.zip \
 ```
 myosuite/envs/myo/tasks/basic/leg/lin1_exo.py   装置几何 + 电机
 myosuite/envs/myo/tasks/basic/leg/walk_exo.py   环境（佩戴 / 驱动 / 辅助旋钮）
-myosuite/tests/                                 273 项测试
+myosuite/tests/                                 exo 专属 tier-1 测试：test_lin1_exo.py（17 项）
+                                                + test_lin1_exo_drive.py（30 项）；CI 另跑
+                                                test_obs_contract / test_reset_reproducibility /
+                                                test_runtime_geometry_consistency 三个契约测试
 scripts/                                        查看、验收、A/B、训练、出视频
 finetuned_cal070_a12.zip                        本页所有结果用的策略（12 N·m 训练、肌力 0.70）
+finetuned_myoLegWalkExo_clear.zip                其余策略权重（用途待补充）
+finetuned_myoLegWalkExo_tight.zip                其余策略权重（用途待补充）
+walk_exo_policy.zip                             其余策略权重（用途待补充）
 ```
 
 ## 已知限制
